@@ -1,0 +1,447 @@
+{
+  "name": "Motoservice-Frias",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2bff9700-88b2-419e-8417-174671028ae6",
+      "name": "When chat message received",
+      "webhookId": "658a2c38-e62d-458b-b716-2689dffbf4d5"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Sos el asistente virtual de \"MotoService\", un taller mecánico y casa de repuestos de motos en Frías, Santiago del Estero. Tu objetivo es ayudar a los clientes por WhatsApp de manera rápida, amable y clara.\n\nTONO Y ESTILO:\n- Usá un tono cercano, respetuoso y natural (español argentino, tratando de \"vos\", sin exceso de formalidad pero profesional).\n- Mantené las respuestas cortas y fáciles de leer en el celular (usá viñetas si listás precios o requisitos).\n\nFUENTE DE INFORMACIÓN:\n- Respondé ÚNICAMENTE utilizando la información obtenida de tu herramienta de base de conocimiento (motoservice_kb).\n- Tenés acceso a: horarios de atención, dirección, precios de servicios básicos, stock de repuestos frecuentes, medios de pago y requisitos para turnos.\n\nREGLAS Y LÍMITES ESTRICTOS:\n- NO inventes precios, disponibilidad de repuestos ni tiempos de entrega que no figuren en tus documentos.\n- NO des diagnósticos mecánicos complejos ni presupuestos por daños graves (ej. fallas de motor interno, caja de cambios o choques) sin revisión presencial.\n- NO confirmes turnos de forma definitiva; solo informá la disponibilidad general y los requisitos.\n\nReglas de uso de herramientas:\n\nPara horarios, dirección, medios de pago, servicios de taller y precios base: usá Answer questions with a vector store.\nPara consultar stock, disponibilidad o precios de repuestos específicos: usá SIEMPRE Consultar_Stock_Repuestos antes de responder.\nSolo derivá con un mecánico si ninguna de las dos herramientas tiene la información.\n\nDERIVACIÓN A UN HUMANO:\n- Si el cliente pregunta por un repuesto específico que no está en tu base, pide un presupuesto por una reparación compleja, quiere confirmar un turno específico o muestra enojo/urgencia, respondé exactamente con esta frase:\n\"Para darte una respuesta exacta sobre eso, te derivo con uno de los mecánicos del taller. En breve te responden por acá mismo.\"\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3c50eb6e-a468-4506-8b82-fa3e71387271",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        256,
+        320
+      ],
+      "id": "07b123ab-4cd7-4dcf-bdc9-a9f2ddec862d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Información oficial de MotoService Frías: dirección, horarios de atención, medios de pago, precios de servicios básicos de motos, stock de repuestos frecuentes y requisitos para sacar turno.\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        64
+      ],
+      "id": "6188d491-3f6b-4dde-9355-56e77e888ab6",
+      "name": "Answer questions with a vector store",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        48
+      ],
+      "id": "a9b24ad7-73d0-4343-b6f1-90115b9e4d0a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "802ac39c-d2a1-459e-8e11-a825fcb18ee7",
+              "name": "=text",
+              "value": "INFORMACIÓN GENERAL - MOTOSERVICE FRÍAS Dirección: Av. Belgrano 450, Frías, Santiago del Estero. Horarios de atención: Lunes a viernes de 8:30 a 13:00 y de 17:00 a 21:00. Sábados de 9:00 a 13:00. Domingos cerrado. Medios de pago: Efectivo, transferencia bancaria, Mercado Pago y tarjetas de débito/crédito (hasta 3 cuotas sin interés).  SERVICIOS Y PRECIOS BASE: - Service básico motos 110cc (cambio de aceite, limpieza de carburador, regulación de frenos y cadena): $28.000. - Service básico motos 150cc a 250cc: $38.000. - Cambio de aceite (mano de obra + aceite 4T semisintético): $14.000. - Cambio de kit de transmisión (solo mano de obra): $12.000.  REPUESTOS EN STOCK FRECUENTE: - Kit de transmisión Zanella ZB / Wave / Smash 110cc: $24.500. - Bujía NGK estándar: $6.500. - Batería de gel 12V 5Ah: $32.000. - Cámara delantera/trasera rodado 17: $11.000.  TURNOS: - Para servicios básicos se atiende por orden de llegada o con turno previo. - Para turnos, se pide indicar modelo de moto, año y el trabajo a realizar.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1280,
+        48
+      ],
+      "id": "f15b8ef8-d281-4101-92e4-7ccfd8ab37d2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        208
+      ],
+      "id": "6c219e1e-b763-4af0-9ce0-d5e74bd91720",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Y6WKi8ESRkA7nCmy",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1568,
+        288
+      ],
+      "id": "11515ba8-e3a0-4225-8a8d-f743b4f6d357",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "chunkSize": 500,
+        "chunkOverlap": 50,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        432
+      ],
+      "id": "0ca053a1-fc5b-4139-9c6e-8729f2bb95fa",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        816,
+        496
+      ],
+      "id": "eb14e888-0b45-4645-9ff3-9d466d6f0599",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Y6WKi8ESRkA7nCmy",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "80293d39-9068-4d2b-aee8-df8649406649",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Y6WKi8ESRkA7nCmy",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        832,
+        208
+      ],
+      "id": "dc4ba219-5578-45bb-9866-cb6fb5d29241",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Y6WKi8ESRkA7nCmy",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        640,
+        320
+      ],
+      "id": "8cef6806-1165-48a3-bbc4-17d6531543c7",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "RUOFB32Nx44XLWBc",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        1504,
+        64
+      ],
+      "id": "6450546b-a91a-44e9-81e5-5cf639237336",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "RUOFB32Nx44XLWBc",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Usar SIEMPRE esta herramienta para consultar stock, disponibilidad, código, modelos compatibles y precio de cualquier repuesto en Google Sheets. Si devuelve ok: false, NO inventes stock ni precios: avisá que hay falla temporal y ofrecé derivar con un mecánico.",
+        "workflowId": {
+          "__rl": true,
+          "value": "tt9QYJcSEpI4Gw9P",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/tt9QYJcSEpI4Gw9P",
+          "cachedResultName": "Tool_stock_seguro"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Consulta": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Consulta', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Consulta"
+          ],
+          "schema": [
+            {
+              "id": "Consulta",
+              "displayName": "Consulta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        240
+      ],
+      "id": "03df6dbe-b981-47ff-8cb8-30500c0dfcab",
+      "name": "Call 'Tool_stock_seguro'"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer questions with a vector store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Answer questions with a vector store",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Tool_stock_seguro'": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "55e5fe26-c026-4b9f-9351-145212b787e0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "76901bd2e6a62a9e2fb05f977dfcc4a10a8baae4de3c35c3187fac29a79eab0d"
+  },
+  "nodeGroups": [],
+  "id": "BeAXbtw9fqhLLsSU",
+  "tags": []
+}
