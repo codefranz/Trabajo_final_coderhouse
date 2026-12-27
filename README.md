@@ -94,3 +94,14 @@ DERIVACIÓN A UN HUMANO:
 - Si el cliente pregunta por un repuesto específico que no está en tu base, pide un presupuesto por una reparación compleja, quiere confirmar un turno específico o muestra enojo/urgencia, respondé exactamente con esta frase:
 "Para darte una respuesta exacta sobre eso, te derivo con uno de los mecánicos del taller. En breve te responden por acá mismo."
 ```
+## Capturas
+
+### Canvas principal (`Motoservice-Frías`)
+![Canvas Motoservice-Frías](capturas/canvas-motoservice-frias.png)
+
+### Sub-workflow (`Tool_stock_seguro`)
+![Canvas Tool_stock_seguro](capturas/canvas-tool-stock-seguro.png)
+
+### Ejecución exitosa
+![Ejecución exitosa](capturas/ejecucion-exitosa.png)
+
